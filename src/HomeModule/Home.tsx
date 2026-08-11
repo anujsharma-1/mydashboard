@@ -6,21 +6,48 @@ import { useNavigate } from "react-router-dom";
 import { useDispatch } from "react-redux";
 import { deleteUserEntry } from "../LoginModule/LoginAction";
 import { successToast } from "../commonComponents/toastr/toastrAction";
+import { useEffect, useState } from "react";
+import { time } from "console";
 export const HomeDashboard = () => {
   const loginController = LoginController;
   const { allLoginCreds, updateSidebarActiveTab } = loginController();
-  const navigate = useNavigate()
+  const navigate = useNavigate();
   const dispatch = useDispatch();
-  const onEditClick = (id:string) =>{
+  const onEditClick = (id: string) => {
     updateSidebarActiveTab(1);
-    navigate("/app/form", {state:{id:id}});
-  }
-  const onDeleteClick = (id:string) => {
+    navigate("/app/form", { state: { id: id } });
+  };
+  const onDeleteClick = (id: string) => {
     dispatch(deleteUserEntry(id));
-    dispatch(successToast({
-      message:"Data deleted Successfully"
-    }))
-  }
+    dispatch(
+      successToast({
+        message: "Data deleted Successfully",
+      })
+    );
+  };
+
+  const [timer, setTimer] = useState(0);
+  useEffect(() => {
+    let time:any;
+    if (timer < 10) {
+        time = setInterval(() => {
+        setTimer(timer + 1);
+      }, 1000);
+    return () => clearInterval(time);
+    }
+  }, [timer]);
+
+  // const [time, setTime] = useState(0); // Timer starts at 0
+
+  // useEffect(() => {
+  //   if (time < 10) {
+  //     const timer = setInterval(() => {
+  //       setTime(time + 1);
+  //     }, 1000);
+
+  //     return () => clearInterval(timer); // Clean up the timer
+  //   }
+  // }, [time]);
   return (
     <>
       <div>
@@ -45,7 +72,12 @@ export const HomeDashboard = () => {
             <tbody>
               {allLoginCreds.map((item: any, index: number, array: []) => {
                 return (
-                  <tr key = {item.id} className={index % 2===0 ? homeCSS.oddRows : homeCSS.evenRows}>
+                  <tr
+                    key={item.id}
+                    className={
+                      index % 2 === 0 ? homeCSS.oddRows : homeCSS.evenRows
+                    }
+                  >
                     <td>{index + 1}</td>
                     <td>{item.name}</td>
                     <td>{item.gender}</td>
@@ -56,10 +88,16 @@ export const HomeDashboard = () => {
                     <td>{item.city}</td>
                     <td>{item.state}</td>
                     <td>{item.Citizen_OF}</td>
-                    <td onClick={()=>onEditClick(item.id)} className={homeCSS.updateUser}>
+                    <td
+                      onClick={() => onEditClick(item.id)}
+                      className={homeCSS.updateUser}
+                    >
                       <FontAwesomeIcon icon={faPenToSquare} />
                     </td>
-                    <td onClick={()=>onDeleteClick(item.id)} className={homeCSS.updateUser}>
+                    <td
+                      onClick={() => onDeleteClick(item.id)}
+                      className={homeCSS.updateUser}
+                    >
                       <FontAwesomeIcon icon={faTrashCan} />
                     </td>
                   </tr>
@@ -69,6 +107,9 @@ export const HomeDashboard = () => {
           </table>
         </div>
       </div>
+
+      <h2>Timer</h2>
+      {timer}
     </>
   );
 };

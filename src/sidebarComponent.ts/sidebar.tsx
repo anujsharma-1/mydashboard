@@ -149,6 +149,29 @@ export const SidebarComponent = () => {
             {showSidebar && <span>Logout</span>}
             {!showSidebar && <ReactTooltip anchorId={`tooltip-${4}`} place="right" content={"Logout"} className={sidebarCSS.tooltip}/>}
           </div>
+              <div
+            className={`${
+              showSidebar
+                ? sidebarCSS.itemParentExpand
+                : sidebarCSS.itemParentCollapse
+            } ${Number(currentActiveSidebarTab) === 5 ? sidebarCSS.active : ""}`}
+            onClick={() =>{ updateSidebarActiveTab(5)
+              navigate("/app/calc");
+            }}
+            id={`tooltip-${5}`}
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              height="24px"
+              viewBox="0 -960 960 960"
+              width="24px"
+              fill="#434343"
+            >
+              <path d="M200-120q-33 0-56.5-23.5T120-200v-560q0-33 23.5-56.5T200-840h280v80H200v560h280v80H200Zm440-160-55-58 102-102H360v-80h327L585-622l55-58 200 200-200 200Z" />
+            </svg>
+            {showSidebar && <span>Calculator</span>}
+            {!showSidebar && <ReactTooltip anchorId={`tooltip-${4}`} place="right" content={"Calculator"} className={sidebarCSS.tooltip}/>}
+          </div>
         </div>
       </div>
     </>
